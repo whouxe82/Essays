@@ -5,5 +5,5 @@ This repository contains a wide array of essays created under the author's "Maes
 
 All essays uploaded as PDFs in this repository were created in accordance with the **Maestro Model** outlined above. While the majority of these PDFs include an explicit acknowledgments statement within the document itself, this notice applies universally to **every essay in this repository**—including earlier or standalone PDFs that do not contain an explicit internal acknowledgments statement.
 
-### Index
+
 
