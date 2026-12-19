@@ -6,7 +6,7 @@ import re
 from pypdf import PdfReader
 
 LT, GT = chr(60), chr(62)
-BASE_URL = "https://github.io"
+BASE_URL = "https://whouxe82.github.io/Essays/"
 AUTHOR_META = "Houze, William C."
 AUTHOR_DISPLAY = "William C. Houze"
 MAX_BYTES = 5 * 1024 * 1024
@@ -183,7 +183,7 @@ def main():
         "  " + tag("url", tag("loc", escape(u)) + tag("lastmod", today))
         for u in urls
     )
-    sm = f'{LT}?xml version="1.0" encoding="UTF-8"?{GT}\n{tag("urlset", chr(10) + sm_rows + chr(10), "xmlns=\"http://sitemaps.org\"")}\n'
+    sm = f'{LT}?xml version="1.0" encoding="UTF-8"?{GT}\n{tag("urlset", chr(10) + sm_rows + chr(10), "xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"")}\n'
     (root / "sitemap.xml").write_text(sm, encoding="utf-8", newline="\n")
     (root / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}sitemap.xml\n", encoding="utf-8", newline="\n")
 

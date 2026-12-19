@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://github.iositemap.xml
+Sitemap: https://whouxe82.github.io/Essays/sitemap.xml
