@@ -1,0 +1,116 @@
+name: Log weekly traffic to CSV
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  log-traffic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch traffic and update CSVs
+        env:
+          GH_TOKEN: ${{ secrets.ZEKE }}
+          REPO: ${{ github.repository }}
+          API_HOST: api.github.com
+        run: |
+          python3 - << 'PY'
+          import csv, datetime, json, os, sys, urllib.error, urllib.request
+
+          repo = os.environ["REPO"]
+          token = os.environ["GH_TOKEN"].strip()
+          if not token:
+              sys.exit("ERROR: secrets.ZEKE is empty.")
+
+          api_host = os.environ["API_HOST"]
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "Authorization": f"Bearer {token}",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "whouxe82-traffic-logger",
+          }
+
+          def get_json(endpoint):
+              url = f"https://{api_host}/repos/{repo}/traffic/{endpoint}"
+              req = urllib.request.Request(url, headers=headers)
+              try:
+                  with urllib.request.urlopen(req) as resp:
+                      return json.loads(resp.read().decode("utf-8"))
+              except urllib.error.HTTPError as e:
+                  detail = e.read().decode("utf-8", errors="replace")
+                  sys.exit(f"HTTP {e.code} on {endpoint}: {detail}")
+
+          views = {x["timestamp"][:10]: (x["count"], x["uniques"]) for x in get_json("views").get("views", [])}
+          clones = {x["timestamp"][:10]: (x["count"], x["uniques"]) for x in get_json("clones").get("clones", [])}
+
+          path = "traffic-history.csv"
+          rows = {}
+          if os.path.exists(path):
+              with open(path, newline="", encoding="utf-8") as f:
+                  for r in csv.DictReader(f):
+                      rows[r["date_utc"]] = r
+
+          for d in sorted(set(views) | set(clones)):
+              v_cnt, v_uniq = views.get(d, (0, 0))
+              c_cnt, c_uniq = clones.get(d, (0, 0))
+              rows[d] = {
+                  "date_utc": d,
+                  "views": v_cnt,
+                  "unique_visitors": v_uniq,
+                  "clones": c_cnt,
+                  "unique_cloners": c_uniq,
+              }
+
+          with open(path, "w", newline="", encoding="utf-8") as f:
+              writer = csv.DictWriter(
+                  f,
+                  fieldnames=["date_utc", "views", "unique_visitors", "clones", "unique_cloners"],
+              )
+              writer.writeheader()
+              for d in sorted(rows):
+                  writer.writerow(rows[d])
+
+          today_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+          popular = get_json("popular/paths")
+          pop_path = "popular-paths.csv"
+          pop_rows = {}
+          if os.path.exists(pop_path):
+              with open(pop_path, newline="", encoding="utf-8") as f:
+                  for r in csv.DictReader(f):
+                      pop_rows[(r["snapshot_date_utc"], r["path"])] = r
+
+          for item in popular:
+              key = (today_utc, item["path"])
+              pop_rows[key] = {
+                  "snapshot_date_utc": today_utc,
+                  "path": item["path"],
+                  "title": item.get("title", ""),
+                  "views": item.get("count", 0),
+                  "unique_visitors": item.get("uniques", 0),
+              }
+
+          with open(pop_path, "w", newline="", encoding="utf-8") as f:
+              writer = csv.DictWriter(
+                  f,
+                  fieldnames=["snapshot_date_utc", "path", "title", "views", "unique_visitors"],
+              )
+              writer.writeheader()
+              for k in sorted(pop_rows, key=lambda x: (x[0], -int(pop_rows[x]["views"]), x[1])):
+                  writer.writerow(pop_rows[k])
+          PY
+
+      - name: Commit updated CSVs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add traffic-history.csv popular-paths.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "Update weekly traffic CSVs"
+            git push
+          fi
