@@ -1,0 +1,18 @@
+# Mathematics and Theoretical Logic
+
+William C. Houze, Ph.D. — 10 essays.
+
+Select an essay title to open its PDF.
+
+- [Architectural, Not Elemental: The Four Operations, the Guild Wall, and the Empirical Grounding of Mathematical Convention](essay-6336458.pdf)
+- [Cross-Domain Constraint in Physics and Mathematics: Six Constraints, Four Kinds of Evidence, and the Mapping That Has Not Been Written](essay-7251519.pdf)
+- [No Present Scaled AI System Has Demonstrated Epistemic Agency: The Stipulated Plus, S → H, and the Provenance of 1 + 1 = 2⁺](essay-6959738.pdf)
+- [PEMDAS/BODMAS: The Essential Common Denominator in Abstract and Applied Mathematics](essay-6525582.pdf)
+- [Sharp Exit Bounds for the Critical Sturmian Parity Word of the 3x+1 Map, with an Effective 2-adic Approximation Bound](essay-7671945.pdf)
+- [The “Demos” Populi of Logical Thought: How a Humanities Scholar Used Leading LLM Systems to Prove One Small Fact about a Famous Unsolved Math Problem — and What It Took to Check It](essay-7672043.pdf)
+- [THE CRITICAL LINE: A ZETA-FUNCTION ARCHITECTURE FOR THE EUCLID–RIEMANN–EINSTEIN RELATION](essay-6552298.pdf)
+- [The Exception Is the Rule: Waiting for Gödel — Hilbert Space, the Siloed Academy, and the Comparative Habit of Mind](essay-6740919.pdf)
+- [The Grammar of Mathematics — A Three-Layer Symbolic Grammar for All Mathematics](essay-6525580.pdf)
+- [Waiting for Gödel: The Inevitable Structural Break in the Scaling Program Positioned to Achieve Artificial General Intelligence](essay-6740920.pdf)
+
+[Return to the Essays repository](../README.md) · [Scholarly catalog](https://whouxe82.github.io/Essays/)
