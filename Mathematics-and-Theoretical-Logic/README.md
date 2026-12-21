@@ -1,8 +1,8 @@
 # Mathematics and Theoretical Logic
 
-William C. Houze, Ph.D. — 10 essays.
+William C. Houze, Ph.D. — 13 essays.
 
-Select an essay title to open its PDF.
+Select an essay title to open its original PDF or Word document.
 
 - [Architectural, Not Elemental: The Four Operations, the Guild Wall, and the Empirical Grounding of Mathematical Convention](essay-6336458.pdf)
 - [Cross-Domain Constraint in Physics and Mathematics: Six Constraints, Four Kinds of Evidence, and the Mapping That Has Not Been Written](essay-7251519.pdf)
@@ -14,5 +14,8 @@ Select an essay title to open its PDF.
 - [The Exception Is the Rule: Waiting for Gödel — Hilbert Space, the Siloed Academy, and the Comparative Habit of Mind](essay-6740919.pdf)
 - [The Grammar of Mathematics — A Three-Layer Symbolic Grammar for All Mathematics](essay-6525580.pdf)
 - [Waiting for Gödel: The Inevitable Structural Break in the Scaling Program Positioned to Achieve Artificial General Intelligence](essay-6740920.pdf)
+- [Human-Directed LLM Systems and the Efficiency of Verified Mathematical Proof Discovery](Human_Directed_LLM_Systems_Verified_Proof_Discovery_v2.docx)
+- [Operational Temporal Observability: A Mathematical and Computational Investigation of Finite-Time Distinguishability](Operational_Temporal_Observability_v2.docx)
+- [Substrate, Representation, and the Limits of Higher-Order Predictability](Substrate_Representation_and_the_Limits_of_Higher_Order_Predictability_v6.1.pdf)
 
 [Return to the Essays repository](../README.md) · [Scholarly catalog](https://whouxe82.github.io/Essays/)

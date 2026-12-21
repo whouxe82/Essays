@@ -1,8 +1,8 @@
 # Higher Education and Academic Publishing
 
-William C. Houze, Ph.D. — 15 essays.
+William C. Houze, Ph.D. — 16 essays.
 
-Select an essay title to open its PDF.
+Select an essay title to open its original PDF or Word document.
 
 - [Agency, Tools, and Authorship in the Age of Large Language Models: A Demonstration and Analysis](essay-6164727.pdf)
 - [Scholarly Artifacts in the LLM Era: Three Simulated Papers Illustrate the Imperative of Phronesis in the Digital Age](essay-5698782.pdf)
@@ -19,5 +19,6 @@ Select an essay title to open its PDF.
 - [The Sovereign Scholar's Desk: On Machine-Mediated Knowledge and the Return to Local, Curated Instruments](essay-7096159.pdf)
 - [Theoria and Techne in the Academy: A Necessary Dualism, at Significant Cost of Eudaimonia to the Four-Year Tier](essay-6543518.pdf)
 - [Virtue-Based LLM Integration in Academic Scholarship: A Dramatic Historical Perspective — Bridging the Implementation Gap Through Aristotelian Ethics](essay-5576451.pdf)
+- [Institutional Opacity, Human Intellectual Agency, and Alternative Scholarly Dissemination: A Documentary SSRN Case Study](Zenodo_SSRN_Case_Study_Essay_v6.1.pdf) · [Word](Zenodo_SSRN_Case_Study_Essay_v6.1.docx)
 
 [Return to the Essays repository](../README.md) · [Scholarly catalog](https://whouxe82.github.io/Essays/)

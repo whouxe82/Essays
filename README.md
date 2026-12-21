@@ -3,11 +3,11 @@ This repository contains a wide array of essays created under the author's "Maes
 
 ### Methodology & Acknowledgments Notice
 
-All essays uploaded as PDFs in this repository were created in accordance with the **Maestro Model** outlined above. While the majority of these PDFs include an explicit acknowledgments statement within the document itself, this notice applies universally to **every essay in this repository**—including earlier or standalone PDFs that do not contain an explicit internal acknowledgments statement.
+All essays uploaded in this repository were created in accordance with the **Maestro Model** outlined above. While the majority of these documents include an explicit acknowledgments statement within the document itself, this notice applies universally to **every essay in this repository**—including earlier or standalone documents that do not contain an explicit internal acknowledgments statement.
 
 ### Browse the essays
 
-The 104 essays are organized into the seven subject-category folders shown above. Each folder contains a README listing the complete essay titles with direct PDF links.
+The 113 essays are organized into the seven subject-category folders shown above. Each folder contains a README listing the complete essay titles with direct PDF or Word links.
 
 For a consolidated catalog, visit the [GitHub Pages scholarly catalog](https://whouxe82.github.io/Essays/).
 

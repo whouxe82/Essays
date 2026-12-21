@@ -1,8 +1,8 @@
 # Philosophy of Mind and Epistemology
 
-William C. Houze, Ph.D. — 26 essays.
+William C. Houze, Ph.D. — 28 essays.
 
-Select an essay title to open its PDF.
+Select an essay title to open its original PDF or Word document.
 
 - [“A Leading Large Language Model Confessed: Twice!” The Core Flaw of All LLMs and Our Folly in Blindly Trusting Them](essay-5468227.pdf)
 - [Advances in Mitochondrial “Left Handed” Signaling as an Epistemic Boundary for Reverse Mitosis and Denatured Meiosis](essay-5735926.pdf)
@@ -30,5 +30,7 @@ Select an essay title to open its PDF.
 - [The Oblivious Machine: LLM Systems Function Without Qualia](essay-6760701.pdf)
 - [The Verification Premium: Why a Language Model’s Output Is Never a Claim, and What That Costs the Reader](essay-6934079.pdf)
 - [Theatre of Indeterminacy as Enacted Through Epistemic Performance](essay-6250839.pdf)
+- [The Limits of Empirical Certitude](The_Limits_of_Empirical_Certitude_v7.1.pdf)
+- [The Standard Second (SI) and the Limits of Empirical Certitude](The_Standard_Second_and_the_Limits_of_Empirical_Certitude_v5.1.docx)
 
 [Return to the Essays repository](../README.md) · [Scholarly catalog](https://whouxe82.github.io/Essays/)

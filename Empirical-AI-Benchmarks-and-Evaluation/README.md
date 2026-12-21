@@ -1,8 +1,8 @@
 # Empirical AI Benchmarks and Evaluation
 
-William C. Houze, Ph.D. — 15 essays.
+William C. Houze, Ph.D. — 17 essays.
 
-Select an essay title to open its PDF.
+Select an essay title to open its original PDF or Word document.
 
 - [Assessing the Confabulation Gradient Across Large Language Models](essay-6934040.pdf)
 - [Beyond Fact-Checking: The Simulacra Empirical Rubric as Cognitive Defense Against Recursive Disinformation](essay-5694362.pdf)
@@ -19,5 +19,7 @@ Select an essay title to open its PDF.
 - [The Rorschach Zeitgeist: What Two LLM Systems and Their Human Director See on a Wall — Pareidolia, Projection, and the Priors of Large Language Models](essay-7696702.pdf)
 - [Variance Without Common Standards: LLM System Output Under Premise-Stress and the Sharpening of the Maestro Model](essay-6694698.pdf)
 - [WHAT THE MACHINES PRIORITIZE: A Comparative Analysis of LLM Responses to a Civilizational Query and What It Reveals About Their Creators](essay-6350539.pdf)
+- [The Armillary Problem: A Comparative Analysis of LLM System Responses](The_Armillary_Problem_A_Comparative_Analysis_of_LLM_System_Responses_v3.docx)
+- [The Window Problem: Six LLM Systems Deduce the Hour, Day, Month and Year from a Sunlit Wall](The_Window_Problem_v7.1.pdf)
 
 [Return to the Essays repository](../README.md) · [Scholarly catalog](https://whouxe82.github.io/Essays/)

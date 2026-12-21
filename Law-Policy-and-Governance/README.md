@@ -1,8 +1,8 @@
 # Law, Policy, and Governance
 
-William C. Houze, Ph.D. — 12 essays.
+William C. Houze, Ph.D. — 13 essays.
 
-Select an essay title to open its PDF.
+Select an essay title to open its original PDF or Word document.
 
 - [Anthropic's R&D Model Automation Index Must Not Replace Human Design and Control of LLM Models — Human oversight, public factual reliability, and the financial/fiduciary burden of enterprise responsibility](essay-7696618.pdf)
 - [Artificial Intelligence and Jurisprudence: Transforming Legal Reasoning and Decision-Making in the Digital Age](essay-5491126.pdf)
@@ -16,5 +16,6 @@ Select an essay title to open its PDF.
 - [The One-Number Temptation: When a Single Measure Earns the Right to Govern a Complex System](essay-7231665.pdf)
 - [Unbundling Cloud Residency and ERP Replacement: A Constructed Case in Capital Allocation and Decision Governance](essay-7218178.pdf)
 - [What the Z-Pak Insert Symbolizes: Why and How Disclosure Is Not Communication — From Physician, Apothecary, and R&D Lab to the Blindly Trusting Patient](essay-7737278.pdf)
+- [The Aptitude to Govern: From Buckley’s Telephone Directory and the Presidential Aptitude Test to Distributed Human–Machine Intelligence](The_Aptitude_to_Govern_v8.docx)
 
 [Return to the Essays repository](../README.md) · [Scholarly catalog](https://whouxe82.github.io/Essays/)

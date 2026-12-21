@@ -1,9 +1,9 @@
-"""Build the existing GitHub Pages scholarly catalog without modifying any PDF.
+"""Build the existing GitHub Pages scholarly catalog without modifying any source manuscript.
 
 Usage: python3 build_scholar_site.py [--check]
 Titles and category order come from the approved category READMEs. Source
 abstracts and inherited date metadata come from scholarly_metadata.json.
-The PDF hashes prevent accidental reuse of metadata for a changed PDF.
+The source hashes prevent accidental reuse of metadata for a changed file.
 """
 import argparse
 import hashlib
@@ -29,32 +29,47 @@ def main():
     if metadata["schema_version"] != 1:
         raise ValueError("Unsupported metadata schema")
     papers = metadata["papers"]
-    expected = {p.relative_to(ROOT).as_posix() for p in ROOT.glob("*/*.pdf")}
-    if set(papers) != expected:
-        raise ValueError("Metadata must cover every archived PDF exactly once")
+    expected = {p.relative_to(ROOT).as_posix() for ext in ("pdf", "docx") for p in ROOT.glob(f"*/*.{ext}")}
+    alternates = {m["alternate_path"] for m in papers.values() if "alternate_path" in m}
+    if set(papers) & alternates or set(papers) | alternates != expected:
+        raise ValueError("Metadata must cover every source file exactly once")
 
     generated = {}
     sections = []
     seen = set()
     for readme in sorted(ROOT.glob("*/README.md")):
         folder = readme.parent
-        if not list(folder.glob("*.pdf")):
+        if not any(folder.glob("*.pdf")) and not any(folder.glob("*.docx")):
             continue
         source = readme.read_text(encoding="utf-8")
         heading = re.search(r"^# (.+)$", source, re.M).group(1)
-        entries = re.findall(r"^- \[(.+)\]\((essay-\d+\.pdf)\)$", source, re.M)
+        entries = re.findall(r"^- \[(.*?)\]\(([^()\n]+\.(?:pdf|docx))\)(?: · \[Word\]\(([^()\n]+\.docx)\))?$", source, re.M)
         rows = []
-        for title, pdf in entries:
-            rel = (folder / pdf).relative_to(ROOT).as_posix()
+        for title, primary, alternative in entries:
+            rel = (folder / primary).relative_to(ROOT).as_posix()
             if rel in seen or rel not in papers:
                 raise ValueError(f"Duplicate or unknown README entry: {rel}")
             seen.add(rel)
             m = papers[rel]
-            if hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() != m["pdf_sha256"]:
-                raise ValueError(f"PDF changed; re-audit the metadata: {rel}")
-            landing = rel[:-4] + ".html"
+            fmt = Path(rel).suffix[1:]
+            if hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() != m[f"{fmt}_sha256"]:
+                raise ValueError(f"Source changed; re-audit the metadata: {rel}")
+            alt_rel = (folder / alternative).relative_to(ROOT).as_posix() if alternative else None
+            if alt_rel != m.get("alternate_path"):
+                raise ValueError(f"Alternate file mismatch: {rel}")
+            if alt_rel and hashlib.sha256((ROOT / alt_rel).read_bytes()).hexdigest() != m["alternate_sha256"]:
+                raise ValueError(f"Alternate file changed: {alt_rel}")
+            landing = Path(rel).with_suffix(".html").as_posix()
             canonical = BASE + quote(landing)
-            pdf_url = BASE + quote(rel)
+            citation_pdf = f'  <meta name="citation_pdf_url" content="{BASE + quote(rel)}">\n' if fmt == "pdf" else ""
+            label = "PDF" if fmt == "pdf" else "Word (DOCX)"
+            downloads = f'<a class="btn" href="{ESC(primary)}">Download original {label}</a>'
+            row_links = f'<a href="{ESC(rel)}">{label}</a>'
+            if alternative:
+                downloads += f' <a class="btn" href="{ESC(alternative)}">Download original Word (DOCX)</a>'
+                row_links += f' · <a href="{ESC(alt_rel)}">Word (DOCX)</a>'
+            date_label = "Archive date" if m.get("date_kind") == "archive" else "Date"
+            version_label = f' &middot; <strong>Version:</strong> {ESC(m["version"])}' if "version" in m else ""
             date = ESC(m["date"])
             if not re.fullmatch(r"\d{4}/\d{2}/\d{2}", m["date"]):
                 raise ValueError(f"Unexpected date format for {rel}")
@@ -73,8 +88,7 @@ def main():
   <meta name="citation_title" content="{t}">
   <meta name="citation_author" content="Houze, William C.">
   <meta name="citation_publication_date" content="{date}">
-  <meta name="citation_pdf_url" content="{pdf_url}">
-  <meta name="citation_language" content="en">
+{citation_pdf}  <meta name="citation_language" content="en">
   <link rel="canonical" href="{canonical}">
   <style>{PAPER_STYLE}</style>
 </head>
@@ -82,17 +96,17 @@ def main():
   <nav><a href="../index.html">&larr; All Essays</a></nav>
   <main>
   <h1>{t}</h1>
-  <p class="meta"><strong>Author:</strong> {AUTHOR}, Ph.D. &middot; <strong>Date:</strong> {date}</p>
-  <p><a class="btn" href="{ESC(pdf)}">Download original PDF</a></p>
+  <p class="meta"><strong>Author:</strong> {AUTHOR}, Ph.D. &middot; <strong>{date_label}:</strong> {date}{version_label}</p>
+  <p>{downloads}</p>
 {body}
   </main>
 </body>
 </html>
 """
-            rows.append(f'    <li><a href="{ESC(landing)}">{t}</a> ({date}) &mdash; <a href="{ESC(rel)}">PDF</a></li>')
+            rows.append(f'    <li><a href="{ESC(landing)}">{t}</a> ({date}) &mdash; {row_links}</li>')
         sections.append(f" <section>\n  <h2>{ESC(heading)} ({len(rows)})</h2>\n  <ul>\n" + "\n".join(rows) + "\n  </ul>\n </section>")
-    if seen != expected:
-        raise ValueError("Category READMEs must list every PDF exactly once")
+    if seen != set(papers):
+        raise ValueError("Category READMEs must list every essay exactly once")
 
     generated["index.html"] = f"""<!DOCTYPE html>
 <html lang="en">
@@ -100,19 +114,19 @@ def main():
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Essays &mdash; William C. Houze</title>
-  <meta name="description" content="Open access scholarly catalog of essays by William C. Houze, Ph.D., organized by subject, with abstracts and original PDFs.">
+  <meta name="description" content="Open access scholarly catalog of essays by William C. Houze, Ph.D., organized by subject, with abstracts and original manuscripts.">
   <link rel="canonical" href="{BASE}">
   <style>{INDEX_STYLE}</style>
 </head>
 <body>
 <main>
 <h1>Essays</h1>
-<p><strong>Author:</strong> {AUTHOR}, Ph.D. &middot; <strong>Cataloged PDFs:</strong> {len(seen)}</p>
+<p><strong>Author:</strong> {AUTHOR}, Ph.D. &middot; <strong>Cataloged essays:</strong> {len(seen)}</p>
 <p>Essays created under the author's Maestro Model, where the human author directs research, LLM systems, and Google Search. Licensed under CC BY-NC-ND 4.0.</p>
-<p>Select a title for the individual essay page or PDF for the original document. <a href="https://github.com/whouxe82/Essays">View repository</a>.</p>
+<p>Select a title for the individual essay page or PDF/Word for the original document. <a href="https://github.com/whouxe82/Essays">View repository</a>.</p>
 """ + "\n".join(sections) + "\n</main>\n</body>\n</html>\n"
     day = ESC(metadata["last_modified"])
-    sitemap_urls = [BASE] + [BASE + quote(p[:-4]+".html") for p in sorted(seen)]
+    sitemap_urls = [BASE] + [BASE + quote(Path(p).with_suffix(".html").as_posix()) for p in sorted(seen)]
     generated["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{ESC(url)}</loc><lastmod>{day}</lastmod></url>\n" for url in sitemap_urls
     ) + "</urlset>\n"
