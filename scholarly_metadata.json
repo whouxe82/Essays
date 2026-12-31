@@ -978,18 +978,18 @@
       "alternate_path": "Higher-Education-and-Academic-Publishing/Zenodo_SSRN_Case_Study_Essay_v6.1.docx",
       "alternate_sha256": "b9f5ed970865530167a1dbb075c3e34550532f5d7add9852b1823fd8538b71e8"
     },
-    "Mathematics-and-Theoretical-Logic/FIRH_Exact_Replay_v2.pdf": {
+    "Mathematics-and-Theoretical-Logic/FIRH_Exact_Replay_v3.pdf": {
       "date": "2026/12/31",
       "date_kind": "archive",
-      "version": "2",
-      "pdf_sha256": "e351c74fc08f10cdc1e24c6c51a7611da72e2a37923de1446142624f7794cfe0",
+      "version": "3",
+      "pdf_sha256": "0dbf9cd0febd6c54096a6c671974c57d4a0a1f2ae6f724aff0b401ddbd4affcf",
       "abstract_html": [
         "Motivated by the Finite–Infinite Recursive Hypothesis (FIRH), we use compilation complexity and state distinguishability to study a constructed decoder that ranks tokens by weighted counts and a bonus determined by the last token. The classical prefix criterion explains how a complete record of ranks recovers the past. How much of that record must the decoder retain to reproduce every future output?",
         "A replay class consists of histories that yield identical outputs for every future sequence of rank requests. We prove that two histories of equal length belong to the same class exactly when their token counts and current rankings agree. For two tokens, we derive a closed formula for the number of classes and prove that the shortest sufficient test after <i>n</i> tokens has length max{1, 2<i>n</i> − 2}. For each fixed vocabulary size, we give an explicit sum over permutations for the limiting number of replay classes per tally. For four tokens, this limit is 1.563124 to six decimal places.",
         "We determine when the shortest fixed-length record for exact replay costs one bit more than a tally. For two tokens, the proportion of history lengths requiring the extra bit has lower and upper limits of 2/15 and 4/17. Its logarithmic density is log<sub>2</sub>(17/15), about 18.06%. No trained language model is measured."
       ],
-      "alternate_path": "Mathematics-and-Theoretical-Logic/FIRH_Exact_Replay_v2.docx",
-      "alternate_sha256": "83d1e3a3013013349b4156545843961ed642de20622834c6fe5b911c09a2c3c4"
+      "alternate_path": "Mathematics-and-Theoretical-Logic/FIRH_Exact_Replay_v3.docx",
+      "alternate_sha256": "a9520149a00942d5fd7716bd5bb50fbc25680e4e14829e41c7b5f591af09c1f3"
     }
   }
 }
