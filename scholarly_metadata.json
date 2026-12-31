@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_modified": "2026-12-21",
-  "date_provenance": "Existing landing-page date metadata retained; dates were not independently verified against original publication records. New records use the GitHub archive date (2026/12/21); manuscript dates are retained in the original documents.",
+  "last_modified": "2026-12-31",
+  "date_provenance": "Existing landing-page date metadata retained; dates were not independently verified against original publication records. New records use each paper’s GitHub archive date; manuscript dates are retained in the original documents.",
   "abstract_provenance": "Extracted from labeled abstracts in archived PDFs; normalized line wrapping and encoded typographic subscript/superscript where needed. PDF remains authoritative. New records use the labeled abstract in the supplied DOCX or PDF; original files remain authoritative.",
   "papers": {
     "Computer-Science-and-Systems-Engineering/essay-5618412.pdf": {
@@ -977,6 +977,19 @@
       ],
       "alternate_path": "Higher-Education-and-Academic-Publishing/Zenodo_SSRN_Case_Study_Essay_v6.1.docx",
       "alternate_sha256": "b9f5ed970865530167a1dbb075c3e34550532f5d7add9852b1823fd8538b71e8"
+    },
+    "Mathematics-and-Theoretical-Logic/FIRH_Exact_Replay_v2.pdf": {
+      "date": "2026/12/31",
+      "date_kind": "archive",
+      "version": "2",
+      "pdf_sha256": "e351c74fc08f10cdc1e24c6c51a7611da72e2a37923de1446142624f7794cfe0",
+      "abstract_html": [
+        "Motivated by the Finite–Infinite Recursive Hypothesis (FIRH), we use compilation complexity and state distinguishability to study a constructed decoder that ranks tokens by weighted counts and a bonus determined by the last token. The classical prefix criterion explains how a complete record of ranks recovers the past. How much of that record must the decoder retain to reproduce every future output?",
+        "A replay class consists of histories that yield identical outputs for every future sequence of rank requests. We prove that two histories of equal length belong to the same class exactly when their token counts and current rankings agree. For two tokens, we derive a closed formula for the number of classes and prove that the shortest sufficient test after <i>n</i> tokens has length max{1, 2<i>n</i> − 2}. For each fixed vocabulary size, we give an explicit sum over permutations for the limiting number of replay classes per tally. For four tokens, this limit is 1.563124 to six decimal places.",
+        "We determine when the shortest fixed-length record for exact replay costs one bit more than a tally. For two tokens, the proportion of history lengths requiring the extra bit has lower and upper limits of 2/15 and 4/17. Its logarithmic density is log<sub>2</sub>(17/15), about 18.06%. No trained language model is measured."
+      ],
+      "alternate_path": "Mathematics-and-Theoretical-Logic/FIRH_Exact_Replay_v2.docx",
+      "alternate_sha256": "83d1e3a3013013349b4156545843961ed642de20622834c6fe5b911c09a2c3c4"
     }
   }
 }

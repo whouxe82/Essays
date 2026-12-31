@@ -1,11 +1,13 @@
 # Mathematics and Theoretical Logic
 
-William C. Houze, Ph.D. — 13 essays.
+William C. Houze, Ph.D. — 14 essays.
 
 Select an essay title to open its original PDF or Word document.
 
 - [Architectural, Not Elemental: The Four Operations, the Guild Wall, and the Empirical Grounding of Mathematical Convention](essay-6336458.pdf)
 - [Cross-Domain Constraint in Physics and Mathematics: Six Constraints, Four Kinds of Evidence, and the Mapping That Has Not Been Written](essay-7251519.pdf)
+- [Exact Replay in History-Dependent Rank Decoders](FIRH_Exact_Replay_v2.pdf) · [Word](FIRH_Exact_Replay_v2.docx)
+  · [Verification files](FIRH_Verification_v2.zip)
 - [No Present Scaled AI System Has Demonstrated Epistemic Agency: The Stipulated Plus, S → H, and the Provenance of 1 + 1 = 2⁺](essay-6959738.pdf)
 - [PEMDAS/BODMAS: The Essential Common Denominator in Abstract and Applied Mathematics](essay-6525582.pdf)
 - [Sharp Exit Bounds for the Critical Sturmian Parity Word of the 3x+1 Map, with an Effective 2-adic Approximation Bound](essay-7671945.pdf)
