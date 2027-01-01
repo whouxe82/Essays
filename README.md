@@ -7,7 +7,7 @@ All essays uploaded in this repository were created in accordance with the **Mae
 
 ### Browse the essays
 
-The 114 cataloged essays are organized into the seven subject-category folders shown above. Each folder contains a README listing the complete essay titles with direct PDF or Word links.
+The 115 cataloged essays are organized into the seven subject-category folders shown above. Each folder contains a README listing the complete essay titles with direct PDF or Word links.
 
 For a consolidated catalog, visit the [GitHub Pages scholarly catalog](https://whouxe82.github.io/Essays/).
 

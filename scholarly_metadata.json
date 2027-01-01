@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_modified": "2026-12-31",
+  "last_modified": "2027-01-01",
   "date_provenance": "Existing landing-page date metadata retained; dates were not independently verified against original publication records. New records use each paper’s GitHub archive date; manuscript dates are retained in the original documents.",
   "abstract_provenance": "Extracted from labeled abstracts in archived PDFs; normalized line wrapping and encoded typographic subscript/superscript where needed. PDF remains authoritative. New records use the labeled abstract in the supplied DOCX or PDF; original files remain authoritative.",
   "papers": {
@@ -990,6 +990,20 @@
       ],
       "alternate_path": "Mathematics-and-Theoretical-Logic/FIRH_Exact_Replay_v3.docx",
       "alternate_sha256": "a9520149a00942d5fd7716bd5bb50fbc25680e4e14829e41c7b5f591af09c1f3"
+    },
+    "Mathematics-and-Theoretical-Logic/CPython_Shuffle_Coverage_v7.pdf": {
+      "date": "2027/01/01",
+      "date_kind": "archive",
+      "version": "7",
+      "pdf_sha256": "6426da5196703c8cd9115f8a15816fa9622edea76e3f4e1baa8e6edecf3b7769",
+      "abstract_source_page": 4,
+      "abstract_html": [
+        "Which orderings of an integer list can result from a single call to shuffle immediately after seeding? For the default generator in 64-bit little-endian CPython 3.13.5, this paper gives a computer-assisted construction of every permutation through length 1,946. At length 1,946 each permutation has at least 471,312 distinct integer seeds in a specified finite interval. Counting rules out complete coverage from length 2,081 onward.",
+        "At length 1,947, fix any legal values for 1,945 of the 1,946 swap partners, leaving only the choice at bound 1,024 free. For every such assignment, at least 574 of the 1,024 possible values occur as the seed varies. The proof combines two rejection schedules and bounds their common failures by an exhaustive parity calculation over the two-element field. Prescribing any four of the ten bits of that partner still leaves at least four attainable values. A separate count gives at least 4,261,909 canonical integer seeds per assignment. At least 100 partners each have 1,077 or more seeds.",
+        "Across all permutations of 1,947 items, the fraction missed is less than 5.209489 × 10<sup>−14</sup>. This average leaves open whether every order occurs. The paper gives one-pass bounds through length 1,952. Separate tests reproduced 10,000 sampled orders at each of lengths 1,948 and 1,949. For complete coverage, two freshly seeded passes suffice at 1,948 and three at 1,949. A final construction extends an integer seed while retaining its earlier digits."
+      ],
+      "alternate_path": "Mathematics-and-Theoretical-Logic/CPython_Shuffle_Coverage_v7.docx",
+      "alternate_sha256": "ace0fbc3e57e4e0d8687e0289eebb40b87c16a0fbdbdd56ef811e0fdbb12d19e"
     }
   }
 }

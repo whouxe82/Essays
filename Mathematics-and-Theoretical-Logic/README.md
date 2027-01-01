@@ -1,10 +1,11 @@
 # Mathematics and Theoretical Logic
 
-William C. Houze, Ph.D. — 14 essays.
+William C. Houze, Ph.D. — 15 essays.
 
 Select an essay title to open its original PDF or Word document.
 
 - [Architectural, Not Elemental: The Four Operations, the Guild Wall, and the Empirical Grounding of Mathematical Convention](essay-6336458.pdf)
+- [Can Python’s Shuffle of the Integer List \[0, 1, …, n − 1\] Produce Every Permutation in One Pass?](CPython_Shuffle_Coverage_v7.pdf) (v7) · [Word](CPython_Shuffle_Coverage_v7.docx)
 - [Cross-Domain Constraint in Physics and Mathematics: Six Constraints, Four Kinds of Evidence, and the Mapping That Has Not Been Written](essay-7251519.pdf)
 - [Exact Replay in History-Dependent Rank Decoders](FIRH_Exact_Replay_v3.pdf) (v3) · [Word](FIRH_Exact_Replay_v3.docx)
   · [Verification files](FIRH_Verification_v2.zip)
