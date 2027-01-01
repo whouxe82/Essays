@@ -1,13 +1,14 @@
 # Literary Essays, Parables, and Cultural Critique
 
-William C. Houze, Ph.D. — 16 essays.
+William C. Houze, Ph.D. — 17 essays.
 
-Select an essay title to open its PDF.
+Select an essay title to open its PDF. Where available, the Word link opens the original DOCX.
 
 - [A Song of “Meaning Imposed”: Creating Structural Imperatives Against Entropy](essay-6219898.pdf)
 - [AN IMMODEST FIELD GUIDE to the Pseudo-Species of the Hype-Citation Economy: Being a Naturalist Philosopher’s Account of the Epistemic Fauna Now Flourishing in the Post-LLM Knowledge Landscape](essay-6368079.pdf)
 - [Back to Solana Beach Days: Kaypro and the Human-Cognition Standard Before the Predictive LLM Machine](essay-7047158.pdf)
 - [Digital Pointers, Whiteboards, Pseudo Lab Coats: The Theatricality of Speculative Cosmology](essay-6128527.pdf)
+- [Mind Over Chatter — Serendipitous Frogs! A Case Study in Epistemic Linkage Between the Rogue AI Agents in the WSJ Parts 1 and 2, and the rogue GPT who put words in the Good Doctor’s Mouth without being asked to do as much.](Mind_Over_Chatter_v3.3.pdf) · [Word](Mind_Over_Chatter_v3.3.docx)
 - [Notes From the LLM Underground: A Recursive Autopsy of Stateless Simulation](essay-5598491.pdf)
 - [On Reading Faulkner’s 1287 Without Understanding: The Operational Architecture of Large Language Model Systems and the Limits of Scale and Substrate](essay-6912138.pdf)
 - [Shadows on the Substrate’s Cave Wall: Qualia Structural Foreclosure Across All Base-2 Computational Systems](essay-6825979.pdf)

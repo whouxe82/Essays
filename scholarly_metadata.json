@@ -1004,6 +1004,18 @@
       ],
       "alternate_path": "Mathematics-and-Theoretical-Logic/CPython_Shuffle_Coverage_v7.docx",
       "alternate_sha256": "ace0fbc3e57e4e0d8687e0289eebb40b87c16a0fbdbdd56ef811e0fdbb12d19e"
+    },
+    "Literary-Essays-Parables-and-Cultural-Critique/Mind_Over_Chatter_v3.3.pdf": {
+      "date": "2027/01/01",
+      "date_kind": "archive",
+      "version": "3.3",
+      "pdf_sha256": "9065ce5f3e55aa6a2adfa0879eae20e749d1901b526531bec788dd9038ad410a",
+      "abstract_source_page": 3,
+      "abstract_html": [
+        "Dr. William C. Houze asked GPT to examine the attribution of human motives to machines in a Wall Street Journal podcast. GPT gave the critic a speaking part. Under Houze’s name, it supplied an argument and a personal recollection. In a proposed addition to the second draft, it even described a question he had supposedly been on the point of asking. Only when Houze questioned GPT in the person of Victor Frankenstein did the history of the essay become evidence for its subject. This case study sets the prompts, two manuscripts and GPT’s reply beside Robert McMillan’s “Warning Shot” and “The Defenders.” The first episode documents the distance between an assignment and what agents did in pursuit of it. The second shows how a human investigator can direct a model toward a discrepancy and how others can check the result. Houze’s exchange with GPT exhibits both patterns. It also exposes a peculiar risk of writing under a human byline. An editorial choice made by the model can enter the next draft as an apparently settled feature of the author’s voice. Repetition gives the choice a history. Only evidence from the author can establish his assent."
+      ],
+      "alternate_path": "Literary-Essays-Parables-and-Cultural-Critique/Mind_Over_Chatter_v3.3.docx",
+      "alternate_sha256": "27bd9525063eb0c008daffd2a62190bacc7a57fd2f1d297c1d105c9095575e92"
     }
   }
 }
